@@ -2,7 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:first_app/block.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  final bool isDarkMode;
+  final void Function() onToggleTheme;
+
+  const HomePage({
+    super.key,
+    required this.isDarkMode,
+    required this.onToggleTheme,
+  });
 
   // Declaring a function
   void doSomething() {
@@ -13,7 +20,9 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 154, 247, 242),
+      backgroundColor: isDarkMode
+          ? null
+          : const Color.fromARGB(255, 154, 247, 242),
       appBar: AppBar(
         backgroundColor: Colors.blue,
         elevation: 0,
@@ -28,6 +37,15 @@ class HomePage extends StatelessWidget {
             fontWeight: FontWeight.w500,
           ),
         ),
+        actions: [
+          IconButton(
+            icon: Icon(
+              isDarkMode ? Icons.light_mode : Icons.dark_mode,
+              color: Colors.black87,
+            ),
+            onPressed: onToggleTheme,
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         child: Center(
@@ -43,12 +61,12 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              const Text(
+              Text(
                 'Chris is the Goat',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 24,
-                  color: Colors.black87,
+                  color: isDarkMode ? Colors.white : Colors.black87,
                 ),
               ),
               const SizedBox(height: 8),
