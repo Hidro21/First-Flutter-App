@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:first_app/screen/home.dart';
+import 'package:first_app/screen/settings.dart';
 
 void main() {
   runApp(const MyApp());
@@ -39,8 +40,8 @@ class _MyAppState extends State<MyApp> {
       currentIndex: _selectedIndex,
       onTap: _onNavigationTapped,
       items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-        BottomNavigationBarItem(icon: Icon(Icons.star), label: 'Star'),
+        BottomNavigationBarItem(icon: Icon(Icons.home), label: 'home'),
+        BottomNavigationBarItem(icon: Icon(Icons.star), label: 'settings'),
       ],
     );
   }
@@ -52,11 +53,15 @@ class _MyAppState extends State<MyApp> {
       theme: ThemeData.light(),
       darkTheme: ThemeData.dark(),
       themeMode: _themeMode,
-      home: HomePage(
-        isDarkMode: _themeMode == ThemeMode.dark,
-        onToggleTheme: _toggleTheme,
-        someBar: _bottomNavigationBar(),
-      ),
+      home: _selectedIndex == 0
+          ? HomePage(
+              isDarkMode: _themeMode == ThemeMode.dark,
+              onToggleTheme: _toggleTheme,
+              someBar: _bottomNavigationBar(),
+            )
+          : SettingsScreen(
+              bottomNavigationBar: _bottomNavigationBar(),
+            ),
     );
   }
 }
